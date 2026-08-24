@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { Sparkles, Menu, X, ArrowUpRight, Palette } from 'lucide-react';
+import { Palette, Menu, X, ArrowUpRight, Sparkles, Activity } from 'lucide-react';
+import { LinkedinIcon } from './Icons';
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -21,53 +22,74 @@ export default function Navbar() {
         left: 0,
         right: 0,
         zIndex: 100,
-        padding: scrolled ? '16px 0' : '24px 0',
-        transition: 'all 0.3s ease',
-        background: scrolled ? 'rgba(9, 10, 15, 0.85)' : 'transparent',
-        backdropFilter: scrolled ? 'blur(16px)' : 'none',
-        borderBottom: scrolled ? '1px solid rgba(255, 51, 102, 0.15)' : '1px solid transparent',
+        padding: scrolled ? '14px 0' : '24px 0',
+        transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
+        background: scrolled ? 'rgba(7, 7, 11, 0.92)' : 'transparent',
+        backdropFilter: scrolled ? 'blur(20px)' : 'none',
+        borderBottom: scrolled ? '1px solid rgba(255, 0, 85, 0.15)' : '1px solid transparent',
       }}
     >
       <div className="container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        {/* Brand Logo */}
+        {/* Studio Logo */}
         <a
           href="#hero"
           style={{
             display: 'flex',
             alignItems: 'center',
-            gap: '10px',
+            gap: '12px',
             textDecoration: 'none',
             color: '#fff',
             fontWeight: 800,
-            fontSize: '1.4rem',
+            fontSize: '1.35rem',
             fontFamily: 'var(--font-heading)',
           }}
         >
           <div
             style={{
-              width: '38px',
-              height: '38px',
+              width: '40px',
+              height: '40px',
               borderRadius: '12px',
-              background: 'linear-gradient(135deg, #ff3366, #8b5cf6)',
+              background: 'linear-gradient(135deg, #ff0055, #7928ca)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              boxShadow: '0 0 20px rgba(255, 51, 102, 0.4)',
+              boxShadow: '0 0 20px rgba(255, 0, 85, 0.5)',
             }}
           >
-            <Palette size={20} color="#fff" />
+            <Palette size={22} color="#fff" />
           </div>
           <span>
-            SAHIL <span style={{ color: 'var(--primary-magenta)', fontWeight: 400 }}>STUDIO</span>
+            SAHIL <span style={{ color: 'var(--neon-magenta)', fontWeight: 400 }}>STUDIO</span>
           </span>
         </a>
 
-        {/* Desktop Navigation Links */}
+        {/* Studio Status Badge */}
+        <div
+          className="desktop-nav"
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: '8px',
+            padding: '6px 16px',
+            borderRadius: '100px',
+            background: 'rgba(255, 0, 85, 0.08)',
+            border: '1px solid rgba(255, 0, 85, 0.25)',
+            fontSize: '0.8rem',
+            color: 'var(--neon-magenta)',
+            fontFamily: 'var(--font-accent)',
+            fontWeight: 600,
+          }}
+        >
+          <Activity size={14} className="animate-pulse" />
+          <span>STUDIO OPEN FOR BRAND & UI/UX COLLABORATION</span>
+        </div>
+
+        {/* Navigation Links */}
         <nav
           style={{
             display: 'flex',
             alignItems: 'center',
-            gap: '32px',
+            gap: '30px',
           }}
           className="desktop-nav"
         >
@@ -84,11 +106,11 @@ export default function Navbar() {
               style={{
                 color: 'var(--text-muted)',
                 textDecoration: 'none',
-                fontSize: '0.95rem',
-                fontWeight: 500,
-                transition: 'color 0.2s ease',
+                fontSize: '0.92rem',
+                fontWeight: 600,
+                transition: 'all 0.2s ease',
               }}
-              onMouseEnter={(e) => (e.target.style.color = '#ff3366')}
+              onMouseEnter={(e) => (e.target.style.color = '#ff0055')}
               onMouseLeave={(e) => (e.target.style.color = 'var(--text-muted)')}
             >
               {item.label}
@@ -97,39 +119,22 @@ export default function Navbar() {
         </nav>
 
         {/* Action Button */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
           <a
             href="https://in.linkedin.com/in/sahil-thakur-441b28270"
             target="_blank"
             rel="noopener noreferrer"
+            className="btn-neon-magenta"
             style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '8px',
-              padding: '10px 20px',
-              borderRadius: '100px',
-              background: 'linear-gradient(135deg, #ff3366, #8b5cf6)',
-              color: '#fff',
-              textDecoration: 'none',
-              fontWeight: 600,
-              fontSize: '0.9rem',
-              boxShadow: '0 4px 20px rgba(255, 51, 102, 0.3)',
-              transition: 'transform 0.2s ease, box-shadow 0.2s ease',
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.transform = 'translateY(-2px)';
-              e.currentTarget.style.boxShadow = '0 6px 25px rgba(255, 51, 102, 0.5)';
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.transform = 'translateY(0)';
-              e.currentTarget.style.boxShadow = '0 4px 20px rgba(255, 51, 102, 0.3)';
+              padding: '10px 22px',
+              fontSize: '0.88rem',
             }}
           >
-            <span>Let's Talk</span>
+            <span>Let's Work Together</span>
             <ArrowUpRight size={16} />
           </a>
 
-          {/* Mobile Toggle Button */}
+          {/* Mobile Drawer Toggle */}
           <button
             onClick={() => setMobileMenu(!mobileMenu)}
             style={{
@@ -157,8 +162,8 @@ export default function Navbar() {
             top: '100%',
             left: 0,
             right: 0,
-            background: 'rgba(9, 10, 15, 0.98)',
-            borderBottom: '1px solid rgba(255, 51, 102, 0.2)',
+            background: 'rgba(7, 7, 11, 0.98)',
+            borderBottom: '1px solid rgba(255, 0, 85, 0.2)',
             padding: '24px',
             display: 'flex',
             flexDirection: 'column',
@@ -177,7 +182,7 @@ export default function Navbar() {
               href={item.href}
               onClick={() => setMobileMenu(false)}
               style={{
-                color: 'var(--text-main)',
+                color: 'var(--text-primary)',
                 textDecoration: 'none',
                 fontSize: '1.1rem',
                 fontWeight: 600,
@@ -190,7 +195,7 @@ export default function Navbar() {
       )}
 
       <style>{`
-        @media (max-width: 868px) {
+        @media (max-width: 920px) {
           .desktop-nav { display: none !important; }
           .mobile-toggle { display: block !important; }
         }

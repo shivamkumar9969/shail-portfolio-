@@ -1,27 +1,28 @@
-/* Sahil Thakur - Vibrant Holographic Studio Design System */
+/* Sahil Thakur - Neon Cybernetic Creative Studio Design System */
 
 :root {
-  --bg-dark: #090a0f;
-  --bg-card: rgba(18, 19, 28, 0.7);
-  --bg-card-hover: rgba(26, 28, 42, 0.85);
+  --bg-dark: #07070b;
+  --bg-studio: #0e0f18;
+  --bg-card: rgba(16, 17, 28, 0.75);
+  --bg-card-hover: rgba(24, 26, 42, 0.9);
+  
   --border-glass: rgba(255, 255, 255, 0.08);
-  --border-glow: rgba(255, 51, 102, 0.3);
+  --border-magenta-glow: rgba(255, 0, 85, 0.35);
+  --border-violet-glow: rgba(121, 40, 202, 0.35);
+  --border-cyan-glow: rgba(0, 223, 216, 0.35);
   
-  --primary-magenta: #ff3366;
-  --primary-violet: #8b5cf6;
-  --primary-amber: #f59e0b;
-  --primary-cyan: #06b6d4;
+  --neon-magenta: #ff0055;
+  --electric-violet: #7928ca;
+  --radiant-cyan: #00dfd8;
+  --luminous-gold: #ffb800;
   
-  --text-main: #f8fafc;
+  --text-primary: #f8fafc;
   --text-muted: #94a3b8;
   --text-dim: #64748b;
   
   --font-heading: 'Outfit', sans-serif;
-  --font-body: 'Space Grotesk', sans-serif;
-  
-  --glow-magenta: 0 0 35px rgba(255, 51, 102, 0.4);
-  --glow-violet: 0 0 35px rgba(139, 92, 246, 0.4);
-  --glow-amber: 0 0 35px rgba(245, 158, 11, 0.4);
+  --font-accent: 'Space Grotesk', sans-serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
   
   --radius-lg: 24px;
   --radius-md: 16px;
@@ -38,21 +39,22 @@ html {
   scroll-behavior: smooth;
   font-family: var(--font-body);
   background-color: var(--bg-dark);
-  color: var(--text-main);
+  color: var(--text-primary);
   overflow-x: hidden;
 }
 
 body {
   min-height: 100vh;
   position: relative;
-  background: radial-gradient(circle at 10% 20%, rgba(255, 51, 102, 0.08) 0%, transparent 40%),
-              radial-gradient(circle at 90% 80%, rgba(139, 92, 246, 0.08) 0%, transparent 45%),
-              radial-gradient(circle at 50% 50%, rgba(245, 158, 11, 0.03) 0%, transparent 60%),
-              var(--bg-dark);
+  background: 
+    radial-gradient(circle at 15% 15%, rgba(255, 0, 85, 0.12) 0%, transparent 40%),
+    radial-gradient(circle at 85% 75%, rgba(121, 40, 202, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 50% 40%, rgba(0, 223, 216, 0.06) 0%, transparent 50%),
+    var(--bg-dark);
   background-attachment: fixed;
 }
 
-/* Custom Scrollbar */
+/* Custom Cyber Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
@@ -60,11 +62,11 @@ body {
   background: var(--bg-dark);
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 51, 102, 0.3);
+  background: linear-gradient(180deg, var(--neon-magenta), var(--electric-violet));
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--primary-magenta);
+  background: var(--radiant-cyan);
 }
 
 /* Typography Helpers */
@@ -74,75 +76,119 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .gradient-text-magenta {
-  background: linear-gradient(135deg, #ff3366 0%, #ff6b8b 50%, #f59e0b 100%);
+  background: linear-gradient(135deg, #ff0055 0%, #ff5588 40%, #ffb800 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .gradient-text-violet {
-  background: linear-gradient(135deg, #a78bfa 0%, #8b5cf6 50%, #ec4899 100%);
+  background: linear-gradient(135deg, #a78bfa 0%, #7928ca 50%, #00dfd8 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-/* Glassmorphism Card Utility */
-.glass-card {
+.font-accent {
+  font-family: var(--font-accent);
+}
+
+/* Glassmorphism Cards */
+.cyber-card {
   background: var(--bg-card);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   border: 1px solid var(--border-glass);
   border-radius: var(--radius-lg);
   transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
 }
 
-.glass-card:hover {
-  border-color: rgba(255, 51, 102, 0.25);
-  box-shadow: 0 12px 40px -10px rgba(0, 0, 0, 0.5), 0 0 20px rgba(255, 51, 102, 0.15);
-  transform: translateY(-4px);
+.cyber-card:hover {
+  border-color: rgba(255, 0, 85, 0.4);
+  box-shadow: 0 15px 45px -10px rgba(255, 0, 85, 0.25), 0 0 30px rgba(121, 40, 202, 0.2);
+  transform: translateY(-5px);
 }
 
 /* Studio Pill Tag */
-.studio-tag {
+.studio-pill {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 16px;
+  padding: 6px 18px;
   border-radius: 100px;
-  background: rgba(255, 51, 102, 0.1);
-  border: 1px solid rgba(255, 51, 102, 0.25);
-  color: var(--primary-magenta);
-  font-size: 0.85rem;
+  background: rgba(255, 0, 85, 0.1);
+  border: 1px solid rgba(255, 0, 85, 0.3);
+  color: var(--neon-magenta);
+  font-family: var(--font-accent);
+  font-size: 0.82rem;
   font-weight: 600;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
 }
 
-/* Glow Orb */
-.glow-orb {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(80px);
-  pointer-events: none;
-  z-index: 0;
+/* Glowing Neon Button */
+.btn-neon-magenta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 36px;
+  border-radius: 100px;
+  background: linear-gradient(135deg, #ff0055, #7928ca);
+  color: #fff;
+  text-decoration: none;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1rem;
+  box-shadow: 0 8px 30px rgba(255, 0, 85, 0.4);
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
 }
 
-/* Keyframes */
+.btn-neon-magenta:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 12px 40px rgba(255, 0, 85, 0.6), 0 0 20px rgba(121, 40, 202, 0.4);
+}
+
+.btn-outline-glass {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 32px;
+  border-radius: 100px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-glass);
+  color: #fff;
+  text-decoration: none;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-outline-glass:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 0, 85, 0.4);
+  transform: translateY(-2px);
+}
+
+/* Keyframe Animations */
 @keyframes floatSlow {
   0%, 100% { transform: translateY(0px) rotate(0deg); }
-  50% { transform: translateY(-15px) rotate(2deg); }
+  50% { transform: translateY(-16px) rotate(1.5deg); }
 }
 
-@keyframes pulseGlow {
-  0%, 100% { opacity: 0.4; transform: scale(1); }
-  50% { opacity: 0.7; transform: scale(1.05); }
+@keyframes pulseBorder {
+  0%, 100% { border-color: rgba(255, 0, 85, 0.3); }
+  50% { border-color: rgba(0, 223, 216, 0.6); }
 }
 
 .animate-float {
   animation: floatSlow 6s ease-in-out infinite;
 }
 
-.animate-pulse-glow {
-  animation: pulseGlow 4s ease-in-out infinite;
+.animate-pulse-border {
+  animation: pulseBorder 4s ease-in-out infinite;
 }
 
 /* Layout Utilities */

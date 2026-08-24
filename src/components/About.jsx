@@ -1,5 +1,5 @@
 import React from 'react';
-import { User, Palette, Target, Compass, Sparkles, Award } from 'lucide-react';
+import { User, Palette, Target, Compass, Sparkles, Award, Zap, ShieldCheck } from 'lucide-react';
 
 export default function About() {
   return (
@@ -14,35 +14,36 @@ export default function About() {
           }}
           className="about-grid"
         >
-          {/* Left Visual Badge */}
+          {/* Left Studio Profile Stage */}
           <div style={{ position: 'relative' }}>
             <div
-              className="glass-card"
+              className="cyber-card"
               style={{
                 padding: '44px',
                 textAlign: 'center',
-                background: 'linear-gradient(160deg, rgba(255, 51, 102, 0.08), rgba(139, 92, 246, 0.08))',
-                borderColor: 'rgba(255, 51, 102, 0.25)',
+                background: 'linear-gradient(160deg, rgba(255, 0, 85, 0.08), rgba(121, 40, 202, 0.1))',
+                borderColor: 'rgba(255, 0, 85, 0.3)',
+                boxShadow: '0 0 40px rgba(255, 0, 85, 0.2)',
               }}
             >
               <div
                 style={{
-                  width: '90px',
-                  height: '90px',
+                  width: '96px',
+                  height: '96px',
                   borderRadius: '24px',
-                  background: 'linear-gradient(135deg, #ff3366, #8b5cf6)',
+                  background: 'linear-gradient(135deg, #ff0055, #7928ca)',
                   margin: '0 auto 24px',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  boxShadow: '0 10px 35px rgba(255, 51, 102, 0.4)',
+                  boxShadow: '0 10px 35px rgba(255, 0, 85, 0.5)',
                 }}
               >
-                <Palette size={44} color="#fff" />
+                <Palette size={48} color="#fff" />
               </div>
 
-              <h3 style={{ fontSize: '1.8rem', fontWeight: 800, marginBottom: '8px' }}>Sahil Thakur</h3>
-              <p style={{ color: 'var(--primary-magenta)', fontWeight: 600, fontSize: '0.95rem', marginBottom: '24px' }}>
+              <h3 style={{ fontSize: '1.9rem', fontWeight: 800, marginBottom: '6px' }}>Sahil Thakur</h3>
+              <p className="font-accent" style={{ color: 'var(--neon-magenta)', fontWeight: 700, fontSize: '0.92rem', marginBottom: '24px' }}>
                 Graphic Designer & Visual Branding Specialist
               </p>
 
@@ -56,25 +57,29 @@ export default function About() {
               >
                 <div
                   style={{
-                    padding: '12px',
-                    borderRadius: '12px',
+                    padding: '14px',
+                    borderRadius: '14px',
                     background: 'rgba(255, 255, 255, 0.03)',
                     border: '1px solid var(--border-glass)',
                   }}
                 >
-                  <span style={{ fontSize: '0.75rem', color: 'var(--text-dim)', textTransform: 'uppercase' }}>Focus</span>
-                  <p style={{ fontSize: '0.9rem', fontWeight: 600, marginTop: '2px' }}>Visual Identities</p>
+                  <span className="font-accent" style={{ fontSize: '0.72rem', color: 'var(--text-dim)', textTransform: 'uppercase' }}>
+                    SPECIALIZATION
+                  </span>
+                  <p style={{ fontSize: '0.92rem', fontWeight: 700, marginTop: '4px' }}>Visual Identities</p>
                 </div>
                 <div
                   style={{
-                    padding: '12px',
-                    borderRadius: '12px',
+                    padding: '14px',
+                    borderRadius: '14px',
                     background: 'rgba(255, 255, 255, 0.03)',
                     border: '1px solid var(--border-glass)',
                   }}
                 >
-                  <span style={{ fontSize: '0.75rem', color: 'var(--text-dim)', textTransform: 'uppercase' }}>Media</span>
-                  <p style={{ fontSize: '0.9rem', fontWeight: 600, marginTop: '2px' }}>Digital & Print</p>
+                  <span className="font-accent" style={{ fontSize: '0.72rem', color: 'var(--text-dim)', textTransform: 'uppercase' }}>
+                    MEDIUMS
+                  </span>
+                  <p style={{ fontSize: '0.92rem', fontWeight: 700, marginTop: '4px' }}>Digital & Print</p>
                 </div>
               </div>
             </div>
@@ -82,16 +87,16 @@ export default function About() {
 
           {/* Right Narrative */}
           <div>
-            <div className="studio-tag" style={{ marginBottom: '16px' }}>
-              <User size={16} />
-              <span>About Me</span>
+            <div className="studio-pill" style={{ marginBottom: '20px' }}>
+              <User size={14} />
+              <span>STUDIO CREATIVE PROFILE</span>
             </div>
 
-            <h2 style={{ fontSize: 'clamp(2rem, 3.5vw, 2.8rem)', fontWeight: 800, marginBottom: '24px', lineHeight: 1.2 }}>
+            <h2 style={{ fontSize: 'clamp(2rem, 3.5vw, 3rem)', fontWeight: 900, marginBottom: '24px', lineHeight: 1.2 }}>
               Crafting <span className="gradient-text-magenta">Visual Identities</span> & Creative Campaigns
             </h2>
 
-            <p style={{ fontSize: '1.15rem', lineHeight: 1.7, color: '#e2e8f0', marginBottom: '20px', fontWeight: 500 }}>
+            <p style={{ fontSize: '1.18rem', lineHeight: 1.7, color: '#f8fafc', marginBottom: '20px', fontWeight: 600 }}>
               Graphic Designer with expertise in branding, visual communication, social media design, advertising creatives, website design, and UI/UX.
             </p>
 
@@ -99,24 +104,40 @@ export default function About() {
               I thrive in <strong style={{ color: '#fff' }}>Visual Storytelling</strong> and <strong style={{ color: '#fff' }}>Creative Strategy</strong>, transforming ideas into memorable brand experiences across digital and print mediums.
             </p>
 
-            {/* Core Capability Badges */}
+            {/* Core Capabilities */}
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
               <div style={{ display: 'flex', gap: '14px', alignItems: 'flex-start' }}>
-                <div style={{ padding: '10px', borderRadius: '12px', background: 'rgba(255, 51, 102, 0.1)', color: '#ff3366' }}>
-                  <Target size={20} />
+                <div
+                  style={{
+                    padding: '12px',
+                    borderRadius: '14px',
+                    background: 'rgba(255, 0, 85, 0.1)',
+                    border: '1px solid rgba(255, 0, 85, 0.3)',
+                    color: '#ff0055',
+                  }}
+                >
+                  <Target size={22} />
                 </div>
                 <div>
-                  <h4 style={{ fontSize: '1rem', fontWeight: 700, marginBottom: '4px' }}>Strategic Branding</h4>
+                  <h4 style={{ fontSize: '1.05rem', fontWeight: 700, marginBottom: '4px' }}>Strategic Branding</h4>
                   <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)' }}>Cohesive visual identities for multi-channel platforms.</p>
                 </div>
               </div>
 
               <div style={{ display: 'flex', gap: '14px', alignItems: 'flex-start' }}>
-                <div style={{ padding: '10px', borderRadius: '12px', background: 'rgba(139, 92, 246, 0.1)', color: '#8b5cf6' }}>
-                  <Compass size={20} />
+                <div
+                  style={{
+                    padding: '12px',
+                    borderRadius: '14px',
+                    background: 'rgba(121, 40, 202, 0.1)',
+                    border: '1px solid rgba(121, 40, 202, 0.3)',
+                    color: '#7928ca',
+                  }}
+                >
+                  <Compass size={22} />
                 </div>
                 <div>
-                  <h4 style={{ fontSize: '1rem', fontWeight: 700, marginBottom: '4px' }}>Campaign Architecture</h4>
+                  <h4 style={{ fontSize: '1.05rem', fontWeight: 700, marginBottom: '4px' }}>Campaign Architecture</h4>
                   <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)' }}>High-converting event, sports & admission creatives.</p>
                 </div>
               </div>

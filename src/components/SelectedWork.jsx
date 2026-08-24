@@ -1,17 +1,17 @@
 import React, { useState } from 'react';
-import { ExternalLink, TrendingUp, Layers, Award, Sparkles, CheckCircle2, Eye, X, ArrowUpRight, Shield } from 'lucide-react';
+import { TrendingUp, Layers, CheckCircle2, Eye, X, ArrowUpRight } from 'lucide-react';
 import { LinkedinIcon } from './Icons';
 
 export default function SelectedWork() {
-  const [activeTab, setActiveTab] = useState('all');
+  const [activeFilter, setActiveFilter] = useState('all');
   const [modalProject, setModalProject] = useState(null);
 
   const projects = [
     {
       id: '01',
       title: 'Guru Kashi University — Creative Design & Digital Branding',
-      subtitle: 'Comprehensive Brand Architecture & Campaign Collaterals',
-      shortDesc:
+      subtitle: 'Brand Architecture & Multi-Channel Campaign Collaterals',
+      description:
         'Crafted impactful admission campaigns, event creatives, sports promotions, banners, posters, and social media content that helped build a strong and consistent visual identity across digital platforms.',
       fullDetails:
         'Led end-to-end visual identity and multi-channel campaign creation for Guru Kashi University. Designed over 500+ creative assets across digital banners, event promotions, sports tournament branding, print posters, and social media collateral. Built visual consistency and elevated brand presence for diverse student, parent, and institutional audiences.',
@@ -26,15 +26,13 @@ export default function SelectedWork() {
         { label: 'Creatives Designed', value: '500+' },
         { label: 'Campaign Reach', value: 'Multi-Platform' },
       ],
-      gradient: 'linear-gradient(135deg, rgba(255, 0, 85, 0.25), rgba(121, 40, 202, 0.25))',
-      accentColor: '#ff0055',
       category: 'branding',
     },
     {
       id: '02',
       title: 'Brand & Marketing Brochure Design',
-      subtitle: 'Print & Digital Editorial Storytelling',
-      shortDesc:
+      subtitle: 'Editorial Print & Digital Storytelling',
+      description:
         'Created visually compelling brochures that combined strong typography, strategic layouts, and engaging visuals to enhance brand communication and marketing effectiveness.',
       fullDetails:
         'Designed strategic brand brochures and marketing catalogs for enterprise clients. Combined hierarchy-driven grid layouts, custom typography, and high-resolution imagery to effectively showcase services and products. Over 100+ creative print & digital editorial projects executed with verified brand performance boosts.',
@@ -49,15 +47,13 @@ export default function SelectedWork() {
         { label: 'Creative Projects', value: '100+' },
         { label: 'Brand Impact Boost', value: '+40%' },
       ],
-      gradient: 'linear-gradient(135deg, rgba(255, 184, 0, 0.25), rgba(255, 0, 85, 0.25))',
-      accentColor: '#ffb800',
       category: 'print',
     },
     {
       id: '03',
       title: 'Websites Designed: Healthcare, Real Estate, Radio Ecosystem',
-      subtitle: 'Multi-Industry Platform & App Interfaces',
-      shortDesc:
+      subtitle: 'Unified Multi-Industry Digital Platforms',
+      description:
         'Designed a unified digital platform comprising an online pharmacy, home agency website, and radio streaming application. Focused on creating seamless user journeys, intuitive interfaces, and consistent experiences across healthcare, property discovery, and entertainment services.',
       fullDetails:
         'Architected modern user interfaces for three major digital platforms: an Online Pharmacy E-Commerce system, a Real Estate Property Discovery Agency, and a Live Radio Streaming Audio App. Focused on intuitive navigation, clear visual calls to action, responsive cross-device consistency, and measurable conversion gains.',
@@ -72,40 +68,38 @@ export default function SelectedWork() {
         { label: 'User Engagement', value: '+36%' },
         { label: 'Conversion Rate', value: '+28%' },
       ],
-      gradient: 'linear-gradient(135deg, rgba(121, 40, 202, 0.25), rgba(0, 223, 216, 0.25))',
-      accentColor: '#7928ca',
       category: 'digital',
     },
   ];
 
   const filteredProjects =
-    activeTab === 'all' ? projects : projects.filter((p) => p.category === activeTab);
+    activeFilter === 'all' ? projects : projects.filter((p) => p.category === activeFilter);
 
   return (
     <section id="work" className="section-padding" style={{ position: 'relative' }}>
       <div className="container">
         {/* Section Header */}
         <div style={{ textAlign: 'center', maxWidth: '720px', margin: '0 auto 60px' }}>
-          <div className="studio-pill" style={{ marginBottom: '16px' }}>
+          <div className="luxury-tag" style={{ marginBottom: '16px' }}>
             <Layers size={14} />
-            <span>FEATURED SHOWCASE GALLERY</span>
+            <span>EDITORIAL PORTFOLIO SHOWCASE</span>
           </div>
-          <h2 style={{ fontSize: 'clamp(2.2rem, 4vw, 3.4rem)', fontWeight: 900, marginBottom: '16px' }}>
-            Selected <span className="gradient-text-magenta">Work</span>
+          <h2 style={{ fontSize: 'clamp(2.2rem, 4vw, 3.4rem)', fontWeight: 800, marginBottom: '16px' }}>
+            Selected <span className="gold-gradient-text">Work</span>
           </h2>
-          <p style={{ color: 'var(--text-muted)', fontSize: '1.12rem', lineHeight: 1.6 }}>
+          <p style={{ color: 'var(--text-muted)', fontSize: '1.1rem', lineHeight: 1.6 }}>
             Explore key creative campaigns, branding systems, print publications, and digital platform designs delivered with strategic precision.
           </p>
 
-          {/* Interactive Filter Tabs */}
+          {/* Filter Bar */}
           <div
             style={{
               display: 'inline-flex',
               gap: '8px',
               padding: '6px',
               borderRadius: '100px',
-              background: 'rgba(255, 255, 255, 0.04)',
-              border: '1px solid var(--border-glass)',
+              background: 'rgba(255, 255, 255, 0.03)',
+              border: '1px solid var(--border-gold)',
               marginTop: '32px',
               flexWrap: 'wrap',
               justifyContent: 'center',
@@ -119,19 +113,18 @@ export default function SelectedWork() {
             ].map((tab) => (
               <button
                 key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
+                onClick={() => setActiveFilter(tab.id)}
                 style={{
-                  padding: '10px 22px',
+                  padding: '8px 20px',
                   borderRadius: '100px',
                   border: 'none',
-                  background: activeTab === tab.id ? 'linear-gradient(135deg, #ff0055, #7928ca)' : 'transparent',
-                  color: activeTab === tab.id ? '#fff' : 'var(--text-muted)',
+                  background: activeFilter === tab.id ? 'var(--gold-champagne)' : 'transparent',
+                  color: activeFilter === tab.id ? '#0a0b0e' : 'var(--text-muted)',
                   fontWeight: 700,
                   fontSize: '0.88rem',
-                  fontFamily: 'var(--font-accent)',
+                  fontFamily: 'var(--font-heading)',
                   cursor: 'pointer',
-                  transition: 'all 0.3s ease',
-                  boxShadow: activeTab === tab.id ? '0 4px 20px rgba(255, 0, 85, 0.4)' : 'none',
+                  transition: 'all 0.25s ease',
                 }}
               >
                 {tab.label}
@@ -140,27 +133,25 @@ export default function SelectedWork() {
           </div>
         </div>
 
-        {/* Projects Cards Grid */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '40px' }}>
+        {/* Project Cards Stack */}
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '36px' }}>
           {filteredProjects.map((project) => (
             <div
               key={project.id}
-              className="cyber-card"
+              className="luxury-card"
               style={{
                 padding: '40px',
-                background: `linear-gradient(160deg, rgba(16, 17, 28, 0.9), rgba(10, 11, 18, 0.96))`,
-                borderColor: project.accentColor + '44',
                 position: 'relative',
                 overflow: 'hidden',
               }}
             >
-              {/* Top Card Bar */}
+              {/* Top Card Header */}
               <div
                 style={{
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'space-between',
-                  marginBottom: '24px',
+                  marginBottom: '20px',
                   paddingBottom: '16px',
                   borderBottom: '1px solid var(--border-glass)',
                 }}
@@ -168,32 +159,30 @@ export default function SelectedWork() {
                 <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
                   <span
                     style={{
-                      fontFamily: 'var(--font-heading)',
+                      fontFamily: 'var(--font-editorial)',
                       fontSize: '2rem',
-                      fontWeight: 900,
-                      color: project.accentColor,
+                      fontWeight: 800,
+                      color: 'var(--gold-champagne)',
                     }}
                   >
                     {project.id}
                   </span>
                   <span
-                    className="font-accent"
                     style={{
                       padding: '4px 12px',
-                      borderRadius: '8px',
-                      background: 'rgba(255, 255, 255, 0.04)',
-                      border: '1px solid var(--border-glass)',
+                      borderRadius: '6px',
+                      background: 'rgba(212, 175, 55, 0.08)',
+                      border: '1px solid var(--border-gold)',
                       fontSize: '0.78rem',
-                      color: 'var(--text-muted)',
-                      textTransform: 'uppercase',
-                      letterSpacing: '0.05em',
+                      color: 'var(--gold-warm)',
+                      fontWeight: 600,
                     }}
                   >
                     {project.subtitle}
                   </span>
                 </div>
-                <span className="font-accent" style={{ fontSize: '0.8rem', color: project.accentColor, fontWeight: 700 }}>
-                  ● VERIFIED CASE STUDY
+                <span className="luxury-tag" style={{ fontSize: '0.75rem', padding: '4px 12px' }}>
+                  VERIFIED CASE STUDY
                 </span>
               </div>
 
@@ -206,17 +195,16 @@ export default function SelectedWork() {
                 }}
                 className="project-grid"
               >
-                {/* Left Side Info */}
+                {/* Left side */}
                 <div>
-                  <h3 style={{ fontSize: 'clamp(1.5rem, 2.5vw, 2rem)', fontWeight: 800, marginBottom: '16px' }}>
+                  <h3 style={{ fontSize: 'clamp(1.5rem, 2.5vw, 1.9rem)', fontWeight: 800, marginBottom: '14px' }}>
                     {project.title}
                   </h3>
 
                   <p style={{ color: 'var(--text-muted)', lineHeight: 1.7, fontSize: '1.05rem', marginBottom: '24px' }}>
-                    {project.shortDesc}
+                    {project.description}
                   </p>
 
-                  {/* Skill/Tag Pills */}
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '28px' }}>
                     {project.tags.map((tag) => (
                       <span
@@ -237,60 +225,54 @@ export default function SelectedWork() {
 
                   <button
                     onClick={() => setModalProject(project)}
-                    className="btn-outline-glass"
-                    style={{
-                      padding: '12px 24px',
-                      fontSize: '0.9rem',
-                    }}
+                    className="btn-outline-gold"
+                    style={{ padding: '10px 22px', fontSize: '0.88rem' }}
                   >
-                    <Eye size={16} color={project.accentColor} />
+                    <Eye size={16} color="var(--gold-champagne)" />
                     <span>Inspect Case Study & Scope</span>
                   </button>
                 </div>
 
-                {/* Right Side Impact Box */}
+                {/* Right side impact stats */}
                 <div
                   style={{
-                    padding: '28px',
-                    borderRadius: '20px',
-                    background: 'rgba(7, 7, 11, 0.8)',
-                    border: `1px solid ${project.accentColor}44`,
+                    padding: '24px',
+                    borderRadius: '16px',
+                    background: 'rgba(10, 11, 14, 0.8)',
+                    border: '1px solid var(--border-gold)',
                     display: 'flex',
                     flexDirection: 'column',
-                    gap: '20px',
-                    boxShadow: `0 10px 30px ${project.accentColor}15`,
+                    gap: '16px',
                   }}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                    <TrendingUp size={20} color={project.accentColor} />
-                    <span className="font-accent" style={{ fontWeight: 700, fontSize: '0.9rem', color: '#fff' }}>
-                      VERIFIED IMPACT METRICS
-                    </span>
+                    <TrendingUp size={18} color="var(--gold-champagne)" />
+                    <span style={{ fontWeight: 700, fontSize: '0.88rem', color: '#fff' }}>VERIFIED IMPACT METRICS</span>
                   </div>
 
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
+                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px' }}>
                     {project.metrics.map((m, idx) => (
                       <div
                         key={idx}
                         style={{
-                          padding: '16px',
-                          borderRadius: '14px',
+                          padding: '14px',
+                          borderRadius: '12px',
                           background: 'rgba(0, 0, 0, 0.4)',
-                          border: `1px solid ${project.accentColor}33`,
+                          border: '1px solid rgba(212, 175, 55, 0.2)',
                         }}
                       >
                         <span
                           style={{
-                            fontSize: '1.8rem',
-                            fontWeight: 900,
-                            color: project.accentColor,
+                            fontSize: '1.7rem',
+                            fontWeight: 800,
+                            color: 'var(--gold-champagne)',
                             display: 'block',
                             lineHeight: 1.2,
                           }}
                         >
                           {m.value}
                         </span>
-                        <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{m.label}</span>
+                        <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>{m.label}</span>
                       </div>
                     ))}
                   </div>
@@ -301,14 +283,14 @@ export default function SelectedWork() {
         </div>
       </div>
 
-      {/* Case Study Detail Modal */}
+      {/* Case Study Inspector Modal */}
       {modalProject && (
         <div
           style={{
             position: 'fixed',
             inset: 0,
             zIndex: 200,
-            background: 'rgba(5, 5, 8, 0.85)',
+            background: 'rgba(5, 5, 8, 0.88)',
             backdropFilter: 'blur(16px)',
             display: 'flex',
             alignItems: 'center',
@@ -317,20 +299,20 @@ export default function SelectedWork() {
           }}
         >
           <div
-            className="cyber-card"
+            className="luxury-card"
             style={{
               maxWidth: '750px',
               width: '100%',
               maxHeight: '90vh',
               overflowY: 'auto',
               padding: '40px',
-              background: '#0d0e17',
-              borderColor: modalProject.accentColor,
-              boxShadow: `0 0 50px ${modalProject.accentColor}40`,
+              background: '#0e1017',
+              borderColor: 'var(--gold-champagne)',
+              boxShadow: '0 0 50px rgba(212, 175, 55, 0.25)',
             }}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
-              <span className="font-accent" style={{ color: modalProject.accentColor, fontWeight: 700, fontSize: '0.88rem' }}>
+              <span className="luxury-tag" style={{ fontSize: '0.78rem' }}>
                 CASE STUDY INSPECTOR // {modalProject.id}
               </span>
               <button
@@ -372,21 +354,21 @@ export default function SelectedWork() {
                     color: '#e2e8f0',
                   }}
                 >
-                  <CheckCircle2 size={18} color={modalProject.accentColor} />
+                  <CheckCircle2 size={18} color="var(--gold-champagne)" />
                   <span>{item}</span>
                 </div>
               ))}
             </div>
 
-            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '16px' }}>
-              <button onClick={() => setModalProject(null)} className="btn-outline-glass" style={{ padding: '12px 24px' }}>
+            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '16px', flexWrap: 'wrap' }}>
+              <button onClick={() => setModalProject(null)} className="btn-outline-gold" style={{ padding: '12px 24px' }}>
                 Close Inspector
               </button>
               <a
                 href="https://in.linkedin.com/in/sahil-thakur-441b28270"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-neon-magenta"
+                className="btn-gold"
                 style={{ padding: '12px 24px' }}
               >
                 <span>Discuss Project</span>

@@ -1,42 +1,8 @@
-import React, { useState } from 'react';
-import { Sparkles, ArrowRight, Brush, Layers, Smartphone, Eye, Award, TrendingUp, Compass, Star } from 'lucide-react';
+import React from 'react';
+import { Sparkles, ArrowRight, Brush, Layers, Smartphone, Award, TrendingUp, Eye } from 'lucide-react';
 import { LinkedinIcon } from './Icons';
 
 export default function Hero() {
-  const [activePersona, setActivePersona] = useState('graphic');
-
-  const personaPreviews = {
-    graphic: {
-      tag: 'BRANDING & CREATIVE CAMPAIGNS',
-      title: '500+ Admission & Event Creatives',
-      metric: '500+ Designs',
-      metricLabel: 'Multi-Platform Campaigns',
-      detail: 'Crafted impactful visual identities, banners, and sports promotions for Guru Kashi University.',
-      gradient: 'linear-gradient(135deg, rgba(255, 0, 85, 0.2), rgba(121, 40, 202, 0.2))',
-      accentColor: '#ff0055',
-    },
-    uiux: {
-      tag: 'DIGITAL ECOSYSTEMS & WEB PLATFORMS',
-      title: 'Healthcare, Real Estate & Radio Ecosystem',
-      metric: '+36% Engagement',
-      metricLabel: 'Conversion Boost +28%',
-      detail: 'Unified digital pharmacy, property discovery, and streaming audio applications.',
-      gradient: 'linear-gradient(135deg, rgba(121, 40, 202, 0.2), rgba(0, 223, 216, 0.2))',
-      accentColor: '#7928ca',
-    },
-    app: {
-      tag: 'MOBILE & INTERACTIVE EXPERIENCES',
-      title: 'Streamlined App & Web Interfaces',
-      metric: '+40% Brand Impact',
-      metricLabel: '100+ Print & Digital Assets',
-      detail: 'Combining strategic layouts, intuitive visual flows, and strong typography.',
-      gradient: 'linear-gradient(135deg, rgba(255, 184, 0, 0.2), rgba(255, 0, 85, 0.2))',
-      accentColor: '#ffb800',
-    },
-  };
-
-  const currentPreview = personaPreviews[activePersona];
-
   return (
     <section
       id="hero"
@@ -50,16 +16,16 @@ export default function Hero() {
         overflow: 'hidden',
       }}
     >
-      {/* Background Neon Orbs */}
+      {/* Soft Ambient Gold Glows */}
       <div
         style={{
           position: 'absolute',
-          top: '10%',
-          left: '-8%',
-          width: '550px',
-          height: '550px',
-          background: 'rgba(255, 0, 85, 0.15)',
-          filter: 'blur(110px)',
+          top: '12%',
+          left: '-5%',
+          width: '500px',
+          height: '500px',
+          background: 'rgba(212, 175, 55, 0.07)',
+          filter: 'blur(100px)',
           borderRadius: '50%',
           pointerEvents: 'none',
         }}
@@ -67,12 +33,12 @@ export default function Hero() {
       <div
         style={{
           position: 'absolute',
-          bottom: '5%',
-          right: '-8%',
-          width: '600px',
-          height: '600px',
-          background: 'rgba(121, 40, 202, 0.15)',
-          filter: 'blur(110px)',
+          bottom: '10%',
+          right: '-5%',
+          width: '500px',
+          height: '500px',
+          background: 'rgba(229, 193, 88, 0.06)',
+          filter: 'blur(100px)',
           borderRadius: '50%',
           pointerEvents: 'none',
         }}
@@ -88,42 +54,43 @@ export default function Hero() {
           }}
           className="hero-grid"
         >
-          {/* Left Column: Kinetic Headline & Story */}
+          {/* Left Column: Editorial Headline & Narrative */}
           <div>
-            <div className="studio-pill" style={{ marginBottom: '24px' }}>
+            <div className="luxury-tag" style={{ marginBottom: '24px' }}>
               <Sparkles size={14} />
-              <span>Visual Storyteller & Creative Designer</span>
+              <span>VISUAL BRANDING & CREATIVE DIRECTION</span>
             </div>
 
             <h1
               style={{
-                fontSize: 'clamp(2.8rem, 5.5vw, 4.5rem)',
-                lineHeight: 1.08,
-                fontWeight: 900,
+                fontSize: 'clamp(2.8rem, 5.5vw, 4.4rem)',
+                lineHeight: 1.1,
+                fontWeight: 800,
                 marginBottom: '24px',
-                letterSpacing: '-0.03em',
+                letterSpacing: '-0.02em',
               }}
             >
-              Hi, I'm <span className="gradient-text-magenta">Sahil Thakur</span> 👋
+              Hi, I'm <span className="gold-gradient-text">Sahil Thakur</span> 👋
             </h1>
 
             <p
               style={{
-                fontSize: 'clamp(1.25rem, 2.5vw, 1.8rem)',
-                lineHeight: 1.35,
-                fontWeight: 700,
-                color: '#f8fafc',
+                fontSize: 'clamp(1.2rem, 2.2vw, 1.7rem)',
+                lineHeight: 1.4,
+                fontWeight: 600,
+                color: '#f8f9fa',
                 marginBottom: '20px',
+                fontFamily: 'var(--font-heading)',
               }}
             >
-              I design experiences that are <span style={{ color: 'var(--neon-magenta)' }}>visually compelling</span>,{' '}
-              <span style={{ color: 'var(--electric-violet)' }}>intuitive</span> &{' '}
-              <span style={{ color: 'var(--radiant-cyan)' }}>human</span>.
+              I design experiences that are <span style={{ color: 'var(--gold-champagne)' }}>visually compelling</span>,{' '}
+              <span style={{ color: 'var(--gold-accent)' }}>intuitive</span> &{' '}
+              <span style={{ color: '#fff' }}>human</span>.
             </p>
 
             <p
               style={{
-                fontSize: '1.1rem',
+                fontSize: '1.08rem',
                 lineHeight: 1.65,
                 color: 'var(--text-muted)',
                 maxWidth: '600px',
@@ -133,7 +100,7 @@ export default function Hero() {
               Helping brands communicate effectively through thoughtful design, seamless user experiences, and creative visual storytelling.
             </p>
 
-            {/* Interactive Role Switcher Pills */}
+            {/* Role Pills */}
             <div
               style={{
                 display: 'flex',
@@ -143,70 +110,64 @@ export default function Hero() {
               }}
             >
               {[
-                { id: 'graphic', label: 'Graphic Designer', icon: Brush, color: '#ff0055' },
-                { id: 'uiux', label: 'UI/UX Designer', icon: Layers, color: '#7928ca' },
-                { id: 'app', label: 'App Designer', icon: Smartphone, color: '#ffb800' },
+                { label: 'Graphic Designer', icon: Brush },
+                { label: 'UI/UX Designer', icon: Layers },
+                { label: 'App Designer', icon: Smartphone },
               ].map((role) => {
                 const IconComp = role.icon;
-                const isActive = activePersona === role.id;
                 return (
-                  <button
-                    key={role.id}
-                    onClick={() => setActivePersona(role.id)}
+                  <div
+                    key={role.label}
                     style={{
                       display: 'flex',
                       alignItems: 'center',
                       gap: '8px',
-                      padding: '10px 20px',
+                      padding: '10px 18px',
                       borderRadius: '100px',
-                      background: isActive ? 'rgba(255, 0, 85, 0.15)' : 'rgba(255, 255, 255, 0.03)',
-                      border: isActive ? '1px solid var(--neon-magenta)' : '1px solid var(--border-glass)',
-                      fontSize: '0.92rem',
-                      fontWeight: 700,
-                      color: isActive ? '#fff' : 'var(--text-muted)',
-                      cursor: 'pointer',
-                      transition: 'all 0.3s ease',
-                      boxShadow: isActive ? '0 0 20px rgba(255, 0, 85, 0.3)' : 'none',
+                      background: 'rgba(255, 255, 255, 0.03)',
+                      border: '1px solid var(--border-gold)',
+                      fontSize: '0.9rem',
+                      fontWeight: 600,
+                      color: '#f8f9fa',
                     }}
                   >
-                    <IconComp size={18} color={role.color} />
+                    <IconComp size={16} color="var(--gold-champagne)" />
                     <span>{role.label}</span>
-                  </button>
+                  </div>
                 );
               })}
             </div>
 
-            {/* Action CTAs */}
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px' }}>
+            {/* Action Buttons */}
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px', alignItems: 'center' }}>
               <a
                 href="https://in.linkedin.com/in/sahil-thakur-441b28270"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-neon-magenta"
+                className="btn-gold"
               >
-                <LinkedinIcon size={20} />
+                <LinkedinIcon size={18} color="#0a0b0e" />
                 <span>Let's Work Together</span>
               </a>
 
-              <a href="#work" className="btn-outline-glass">
-                <span>Selected Work</span>
+              <a href="#work" className="btn-outline-gold">
+                <span>Explore Selected Work</span>
                 <ArrowRight size={18} />
               </a>
             </div>
           </div>
 
-          {/* Right Column: Dynamic Showcase Stage */}
+          {/* Right Column: Editorial Studio Card */}
           <div style={{ position: 'relative' }} className="hero-visual">
             <div
-              className="cyber-card animate-float"
+              className="luxury-card"
               style={{
                 padding: '36px',
-                background: 'linear-gradient(160deg, rgba(20, 21, 33, 0.9), rgba(12, 13, 20, 0.95))',
-                borderColor: currentPreview.accentColor + '55',
-                boxShadow: `0 20px 50px -10px ${currentPreview.accentColor}33`,
+                background: 'linear-gradient(160deg, rgba(20, 22, 28, 0.9), rgba(12, 13, 17, 0.95))',
+                borderColor: 'var(--border-gold-hover)',
               }}
             >
-              {/* Studio Window Header */}
+              {/* Studio Window Bar */}
               <div
                 style={{
                   display: 'flex',
@@ -218,42 +179,33 @@ export default function Hero() {
                 }}
               >
                 <div style={{ display: 'flex', gap: '8px' }}>
-                  <div style={{ width: '12px', height: '12px', borderRadius: '50%', background: '#ff5f56' }} />
-                  <div style={{ width: '12px', height: '12px', borderRadius: '50%', background: '#ffbd2e' }} />
-                  <div style={{ width: '12px', height: '12px', borderRadius: '50%', background: '#27c93f' }} />
+                  <div style={{ width: '10px', height: '10px', borderRadius: '50%', background: '#d4af37' }} />
+                  <div style={{ width: '10px', height: '10px', borderRadius: '50%', background: '#e5c158' }} />
+                  <div style={{ width: '10px', height: '10px', borderRadius: '50%', background: '#64748b' }} />
                 </div>
-                <span className="font-accent" style={{ fontSize: '0.78rem', color: 'var(--text-dim)', letterSpacing: '0.1em' }}>
-                  SHOWCASE_CANVAS_v3.0
+                <span className="luxury-tag" style={{ fontSize: '0.75rem', padding: '4px 12px' }}>
+                  STUDIO ARCHIVE // 2026
                 </span>
               </div>
 
-              {/* Dynamic Persona Preview Card */}
+              {/* Stats Showcase */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
                 <div
                   style={{
                     padding: '24px',
-                    borderRadius: '20px',
-                    background: currentPreview.gradient,
-                    border: `1px dashed ${currentPreview.accentColor}66`,
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: '12px',
+                    borderRadius: '16px',
+                    background: 'rgba(212, 175, 55, 0.05)',
+                    border: '1px solid rgba(212, 175, 55, 0.2)',
                   }}
                 >
-                  <span
-                    className="font-accent"
-                    style={{
-                      fontSize: '0.78rem',
-                      color: currentPreview.accentColor,
-                      fontWeight: 700,
-                      letterSpacing: '0.08em',
-                    }}
-                  >
-                    // {currentPreview.tag}
+                  <span style={{ fontSize: '0.8rem', color: 'var(--gold-champagne)', fontWeight: 700, textTransform: 'uppercase' }}>
+                    CREATIVE DESIGN & BRANDING
                   </span>
-                  <h4 style={{ fontSize: '1.3rem', fontWeight: 800 }}>{currentPreview.title}</h4>
-                  <p style={{ fontSize: '0.92rem', color: 'var(--text-muted)', lineHeight: 1.5 }}>
-                    {currentPreview.detail}
+                  <h4 style={{ fontSize: '1.3rem', fontWeight: 800, marginTop: '6px', color: '#fff' }}>
+                    Guru Kashi University Campaign
+                  </h4>
+                  <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)', marginTop: '4px' }}>
+                    Admissions, Sports, Events & Digital Content
                   </p>
                 </div>
 
@@ -261,45 +213,29 @@ export default function Hero() {
                   <div
                     style={{
                       padding: '18px',
-                      borderRadius: '16px',
-                      background: 'rgba(255, 255, 255, 0.03)',
+                      borderRadius: '14px',
+                      background: 'rgba(255, 255, 255, 0.02)',
                       border: '1px solid var(--border-glass)',
                     }}
                   >
-                    <span
-                      style={{
-                        fontSize: '1.8rem',
-                        fontWeight: 900,
-                        color: currentPreview.accentColor,
-                        display: 'block',
-                      }}
-                    >
-                      {currentPreview.metric}
+                    <span style={{ fontSize: '1.8rem', fontWeight: 800, color: 'var(--gold-champagne)', display: 'block' }}>
+                      500+
                     </span>
-                    <span style={{ fontSize: '0.82rem', color: 'var(--text-muted)' }}>
-                      {currentPreview.metricLabel}
-                    </span>
+                    <span style={{ fontSize: '0.82rem', color: 'var(--text-muted)' }}>Creatives Designed</span>
                   </div>
 
                   <div
                     style={{
                       padding: '18px',
-                      borderRadius: '16px',
-                      background: 'rgba(255, 255, 255, 0.03)',
+                      borderRadius: '14px',
+                      background: 'rgba(255, 255, 255, 0.02)',
                       border: '1px solid var(--border-glass)',
-                      display: 'flex',
-                      flexDirection: 'column',
-                      justifyContent: 'center',
                     }}
                   >
-                    <div style={{ display: 'flex', gap: '4px', marginBottom: '6px' }}>
-                      {[...Array(5)].map((_, i) => (
-                        <Star key={i} size={14} color="#ffb800" fill="#ffb800" />
-                      ))}
-                    </div>
-                    <span style={{ fontSize: '0.82rem', color: '#fff', fontWeight: 600 }}>
-                      Verified Visual Standards
+                    <span style={{ fontSize: '1.8rem', fontWeight: 800, color: 'var(--gold-accent)', display: 'block' }}>
+                      +40%
                     </span>
+                    <span style={{ fontSize: '0.82rem', color: 'var(--text-muted)' }}>Brand Growth Impact</span>
                   </div>
                 </div>
               </div>
